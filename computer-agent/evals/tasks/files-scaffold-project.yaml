@@ -1,0 +1,11 @@
+title: Create a project skeleton
+category: files
+tags: [easy]
+max_steps: 10
+prompt: >
+  In {workdir}, create a folder named demo containing two empty folders, src and tests,
+  and a README.md whose first line is "# Demo".
+checks:
+  - file_exists: demo/src
+  - file_exists: demo/tests
+  - file_contains: {path: demo/README.md, text: "# Demo"}

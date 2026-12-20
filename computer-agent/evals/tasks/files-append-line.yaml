@@ -1,0 +1,10 @@
+title: Append a line to a list
+category: files
+tags: [easy]
+max_steps: 8
+setup:
+  - write_file: {path: todo.txt, content: "- call the bank\n- renew passport\n"}
+prompt: >
+  Add the item "- buy milk" as a new last line of {workdir}/todo.txt, keeping the existing lines.
+checks:
+  - file_lines: {path: todo.txt, lines: ["- call the bank", "- renew passport", "- buy milk"]}

@@ -1,0 +1,120 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  agent:
+    name: Agent (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: computer-agent
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.13"
+          enable-cache: true
+          cache-dependency-glob: computer-agent/uv.lock
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run python -m pytest -q
+      - name: Eval tasks load
+        run: uv run python -m evals.run --list --include-desktop
+
+  app:
+    name: App (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: computer-ui
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: computer-ui/.nvmrc
+          cache: npm
+          cache-dependency-path: computer-ui/package-lock.json
+      # Also downloads the Electron binary (electron's postinstall).
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      # The built app against e2e/mock-backend.mjs: no real backend, no model calls.
+      - run: npm run test:e2e
+      - name: Upload e2e failure screenshot
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: e2e-failure-${{ matrix.os }}
+          path: computer-ui/test-results/
+          if-no-files-found: ignore
+
+  bundle:
+    # The PyInstaller backend the desktop app ships. Slower, so only on main and on demand.
+    name: Backend bundle (${{ matrix.os }})
+    if: github.event_name != 'pull_request'
+    needs: agent
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: computer-agent
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.13"
+          enable-cache: true
+          cache-dependency-glob: computer-agent/uv.lock
+      - run: uv sync --locked
+      - run: uv run pyinstaller steadesk-backend.spec --noconfirm
+      - name: Smoke test the bundled server
+        shell: bash
+        env:
+          STEADESK_PORT: "8765"
+          STEADESK_TOKEN: ci-token
+          STEADESK_HOME: ${{ runner.temp }}/steadesk-home
+        run: |
+          exe=dist/steadesk-backend/steadesk-backend
+          [ -f "$exe.exe" ] && exe="$exe.exe"
+          "$exe" > server.log 2>&1 &
+          pid=$!
+          for i in $(seq 1 60); do
+            if curl -sf -H "Authorization: Bearer ci-token" http://127.0.0.1:8765/api/health; then ok=1; break; fi
+            sleep 2
+          done
+          kill $pid || true
+          if [ -z "$ok" ]; then cat server.log; exit 1; fi

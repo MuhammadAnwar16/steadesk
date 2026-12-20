@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Steadesk</title>
+    <!-- https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self';
+               script-src 'self' 'unsafe-inline';
+               style-src 'self' 'unsafe-inline';
+               img-src 'self' data: blob: http://127.0.0.1:*;
+               connect-src 'self' http://127.0.0.1:* ws://127.0.0.1:*;"
+    />
+
+    <!-- Theme init: runs before render to prevent flash -->
+    <script>
+      (function () {
+        // Settings saved under the app's old name (until December 2026) keep working.
+        Object.keys(localStorage).forEach(function (key) {
+          if (key.indexOf('medusa-') !== 0) return
+          var renamed = 'steadesk-' + key.slice('medusa-'.length)
+          if (localStorage.getItem(renamed) === null) {
+            localStorage.setItem(renamed, localStorage.getItem(key))
+          }
+          localStorage.removeItem(key)
+        })
+        var mode = localStorage.getItem('steadesk-theme')
+        if (mode !== 'dark' && mode !== 'light') {
+          mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        document.documentElement.setAttribute('data-theme', mode)
+        // OS-specific chrome (macOS traffic lights / vibrancy vs Windows controls / acrylic)
+        var platform = (window.windowAPI && window.windowAPI.platform) || ''
+        if (platform) document.documentElement.setAttribute('data-platform', platform)
+      })()
+    </script>
+
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

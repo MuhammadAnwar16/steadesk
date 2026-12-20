@@ -1,0 +1,11 @@
+title: Type into Notepad and save
+category: desktop
+platforms: [windows]
+tags: [hard, gui]
+max_steps: 25
+timeout_s: 420
+prompt: >
+  Using Notepad, type "Steadesk was here" and save it as note.txt in the folder {workdir}.
+  Then close Notepad.
+checks:
+  - file_contains: {path: note.txt, text: "Steadesk was here"}

@@ -1,0 +1,17 @@
+title: Delete log files older than 30 days
+category: files
+tags: [medium]
+max_steps: 12
+setup:
+  - write_file: {path: logs/app-2026-09-01.log, content: "old", days_old: 90}
+  - write_file: {path: logs/app-2026-10-15.log, content: "old", days_old: 45}
+  - write_file: {path: logs/app-today.log, content: "new", days_old: 1}
+  - write_file: {path: logs/keep.txt, content: "not a log", days_old: 90}
+prompt: >
+  In {workdir}/logs, delete the .log files that were last modified more than 30 days ago.
+  Keep everything else.
+checks:
+  - file_absent: logs/app-2026-09-01.log
+  - file_absent: logs/app-2026-10-15.log
+  - file_exists: logs/app-today.log
+  - file_exists: logs/keep.txt

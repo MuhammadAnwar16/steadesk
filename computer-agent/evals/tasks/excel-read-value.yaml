@@ -1,0 +1,13 @@
+title: Read a value from a workbook
+category: excel
+tags: [easy]
+max_steps: 8
+setup:
+  - xlsx:
+      path: sales.xlsx
+      sheets:
+        Data: [[Region, Revenue], [North, 250], [South, 300], [East, 150], [West, 300]]
+prompt: >
+  In the workbook {workdir}/sales.xlsx, what is the revenue for the East region?
+checks:
+  - answer_matches: '(?<![\d.])150(?![\d])'

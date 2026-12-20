@@ -1,0 +1,9 @@
+title: Create a text file with exact content
+category: files
+tags: [easy]
+max_steps: 8
+prompt: >
+  Create a file named hello.txt in the folder {workdir} containing exactly this text:
+  Hello from Steadesk
+checks:
+  - file_equals: {path: hello.txt, text: "Hello from Steadesk"}

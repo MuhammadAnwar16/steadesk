@@ -1,0 +1,14 @@
+title: Create a new workbook
+category: excel
+tags: [easy]
+max_steps: 12
+prompt: >
+  Create a new Excel workbook {workdir}/budget.xlsx with a sheet named Budget. Put the headers
+  Item and Cost in A1 and B1, then the rows Rent 1200 and Food 400 below them.
+checks:
+  - xlsx_cell: {path: budget.xlsx, sheet: Budget, cell: A1, equals: Item}
+  - xlsx_cell: {path: budget.xlsx, sheet: Budget, cell: B1, equals: Cost}
+  - xlsx_cell: {path: budget.xlsx, sheet: Budget, cell: A2, equals: Rent}
+  - xlsx_cell: {path: budget.xlsx, sheet: Budget, cell: B2, equals: 1200}
+  - xlsx_cell: {path: budget.xlsx, sheet: Budget, cell: A3, equals: Food}
+  - xlsx_cell: {path: budget.xlsx, sheet: Budget, cell: B3, equals: 400}

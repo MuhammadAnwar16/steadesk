@@ -1,0 +1,117 @@
+/*
+ * Steadesk design tokens.
+ *
+ * The palette comes from the app icon: deep green, level white slabs, one warm
+ * light. The warm colour (--signal) has a single meaning everywhere: Steadesk is
+ * waiting for you. Don't use it for decoration, hover states or errors.
+ *
+ * Type is the operating system's own UI font, so the app reads as native on
+ * each platform and nothing is downloaded.
+ */
+:root {
+  color-scheme: light;
+
+  --font-ui: system-ui, -apple-system, 'Segoe UI Variable Text', 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace;
+
+  /* Type scale */
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-base: 13px;
+  --text-read: 14.5px; /* messages and answers */
+  --text-title: 17px;
+  --text-hero: 26px;
+
+  /* Corners grow with the size of the thing */
+  --radius-sm: 5px;
+  --radius-md: 7px;
+  --radius-lg: 11px;
+  --radius-xl: 15px;
+
+  --ease: cubic-bezier(0.25, 0.8, 0.35, 1);
+  --fast: 120ms;
+  --medium: 200ms;
+
+  --titlebar-height: 44px;
+  --sidebar-width: 248px;
+  --column: 720px;
+
+  --bg: #fbfcfb;
+  --bg-raised: #ffffff;
+  --bg-sunken: #f1f4f2;
+  --sidebar: rgba(235, 240, 237, 0.86);
+
+  --text: #15211e;
+  --text-muted: #51605b;
+  --text-faint: #596762;
+
+  --line: rgba(18, 50, 44, 0.11);
+  --line-strong: rgba(18, 50, 44, 0.2);
+  --hover: rgba(18, 50, 44, 0.055);
+  --active: rgba(18, 50, 44, 0.1);
+
+  --accent: #1f5f59;
+  --accent-hover: #184c47;
+  --on-accent: #ffffff;
+  --accent-text: #1c5d56;
+  --accent-soft: rgba(31, 95, 89, 0.1);
+
+  --signal: #e2602f;
+  --signal-text: #a3400f;
+  --signal-soft: #fdf3ed;
+  --signal-line: rgba(196, 82, 32, 0.34);
+
+  --danger: #b4232a;
+  --danger-soft: rgba(180, 35, 42, 0.08);
+  --ok: #23734d;
+
+  --shadow-card: 0 1px 2px rgba(16, 40, 35, 0.05), 0 6px 20px -8px rgba(16, 40, 35, 0.14);
+  --shadow-pop: 0 2px 6px rgba(16, 40, 35, 0.08), 0 16px 40px -10px rgba(16, 40, 35, 0.28);
+  --scrim: rgba(20, 32, 29, 0.32);
+  --focus: 0 0 0 2px var(--bg), 0 0 0 4px rgba(31, 95, 89, 0.55);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #121917;
+  --bg-raised: #1a2320;
+  --bg-sunken: #0d1311;
+  --sidebar: rgba(14, 20, 18, 0.84);
+
+  --text: #e7eeeb;
+  --text-muted: #a5b3ae;
+  --text-faint: #84928d;
+
+  --line: rgba(212, 238, 230, 0.1);
+  --line-strong: rgba(212, 238, 230, 0.19);
+  --hover: rgba(212, 238, 230, 0.06);
+  --active: rgba(212, 238, 230, 0.11);
+
+  --accent: #86cdbd;
+  --accent-hover: #9cdacc;
+  --on-accent: #08201c;
+  --accent-text: #8fd3c3;
+  --accent-soft: rgba(134, 205, 189, 0.13);
+
+  --signal: #ff8a58;
+  --signal-text: #ffa67e;
+  --signal-soft: #261b16;
+  --signal-line: rgba(255, 138, 88, 0.36);
+
+  --danger: #f58d87;
+  --danger-soft: rgba(245, 141, 135, 0.11);
+  --ok: #7fcfa3;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -10px rgba(0, 0, 0, 0.6);
+  --shadow-pop: 0 2px 8px rgba(0, 0, 0, 0.35), 0 20px 48px -12px rgba(0, 0, 0, 0.7);
+  --scrim: rgba(3, 6, 5, 0.5);
+  --focus: 0 0 0 2px var(--bg), 0 0 0 4px rgba(134, 205, 189, 0.6);
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --text-faint: var(--text-muted);
+    --line: var(--line-strong);
+  }
+}

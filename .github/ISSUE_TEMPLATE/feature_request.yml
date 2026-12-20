@@ -1,0 +1,14 @@
+name: Feature request
+description: Suggest an improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes: { label: What are you trying to do, description: "The task, and where Steadesk gets in the way today." }
+    validations: { required: true }
+  - type: textarea
+    id: idea
+    attributes: { label: What would help }
+  - type: textarea
+    id: risk
+    attributes: { label: Can it change or send anything, description: "If so, when should it ask first?" }

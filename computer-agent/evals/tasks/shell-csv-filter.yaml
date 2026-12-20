@@ -1,0 +1,13 @@
+title: Filter CSV rows into a new file
+category: shell
+tags: [medium]
+max_steps: 10
+setup:
+  - csv:
+      path: orders.csv
+      rows: [[order, customer, amount], [1001, Ana, 120.50], [1002, Bo, 99.50], [1003, Cy, 30], [1004, Ana, 250]]
+prompt: >
+  Create {workdir}/big.csv containing the header row and only the rows of {workdir}/orders.csv
+  whose amount is greater than 100, in the original order and format.
+checks:
+  - csv_rows: {path: big.csv, rows: [[order, customer, amount], ["1001", Ana, "120.5"], ["1004", Ana, "250"]]}

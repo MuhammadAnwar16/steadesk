@@ -1,0 +1,11 @@
+title: Rename a file
+category: files
+tags: [easy]
+max_steps: 8
+setup:
+  - write_file: {path: draft.txt, content: "Quarterly plan v3"}
+prompt: >
+  In the folder {workdir}, rename draft.txt to final.txt.
+checks:
+  - file_absent: draft.txt
+  - file_equals: {path: final.txt, text: "Quarterly plan v3"}

@@ -1,0 +1,10 @@
+title: Sort names alphabetically
+category: files
+tags: [easy]
+max_steps: 8
+setup:
+  - write_file: {path: names.txt, content: "Zara\nMiguel\nAisha\nChen\nBeatrice\n"}
+prompt: >
+  Write the names from {workdir}/names.txt, sorted alphabetically, one per line, to {workdir}/sorted.txt.
+checks:
+  - file_lines: {path: sorted.txt, lines: [Aisha, Beatrice, Chen, Miguel, Zara]}

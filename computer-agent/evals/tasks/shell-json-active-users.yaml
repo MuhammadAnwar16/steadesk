@@ -1,0 +1,13 @@
+title: Extract values from JSON
+category: shell
+tags: [medium]
+max_steps: 10
+setup:
+  - write_file:
+      path: users.json
+      content: '[{"name": "Ada", "active": true}, {"name": "Brian", "active": false}, {"name": "Chidi", "active": true}, {"name": "Dana", "active": false}]'
+prompt: >
+  {workdir}/users.json lists users. Write the names of the active users, one per line,
+  to {workdir}/active.txt.
+checks:
+  - file_lines: {path: active.txt, lines: [Ada, Chidi], ordered: false}

@@ -1,0 +1,8 @@
+title: Fetch a web page and save its heading
+category: web
+tags: [easy, network]
+max_steps: 8
+prompt: >
+  Fetch https://example.com and write the page's main heading to {workdir}/heading.txt.
+checks:
+  - file_contains: {path: heading.txt, text: "Example Domain"}

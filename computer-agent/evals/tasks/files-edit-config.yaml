@@ -1,0 +1,13 @@
+title: Change one setting in a config file
+category: files
+tags: [medium]
+max_steps: 10
+setup:
+  - write_file:
+      path: app.ini
+      content: "[server]\nport=8080\ndebug=false\n\n[ui]\ntheme=light\n"
+prompt: >
+  In {workdir}/app.ini, turn debug on (set it to true). Do not change anything else.
+checks:
+  - file_contains: {path: app.ini, texts: ["debug=true", "port=8080", "theme=light", "[ui]"]}
+  - file_not_contains: {path: app.ini, text: "debug=false"}

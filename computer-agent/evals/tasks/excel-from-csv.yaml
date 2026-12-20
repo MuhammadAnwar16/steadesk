@@ -1,0 +1,16 @@
+title: Convert a CSV into a workbook
+category: excel
+tags: [medium]
+max_steps: 12
+setup:
+  - csv:
+      path: contacts.csv
+      rows: [[Name, Email, City], [Ana Lima, ana@example.com, Lisbon], [Bo Park, bo@example.com, Seoul]]
+prompt: >
+  Create {workdir}/contacts.xlsx with a sheet named Contacts holding the same rows and columns as
+  {workdir}/contacts.csv, starting at A1.
+checks:
+  - xlsx_cell: {path: contacts.xlsx, sheet: Contacts, cell: A1, equals: Name}
+  - xlsx_cell: {path: contacts.xlsx, sheet: Contacts, cell: C1, equals: City}
+  - xlsx_cell: {path: contacts.xlsx, sheet: Contacts, cell: B2, equals: ana@example.com}
+  - xlsx_cell: {path: contacts.xlsx, sheet: Contacts, cell: C3, equals: Seoul}

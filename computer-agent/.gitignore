@@ -1,0 +1,44 @@
+# Secrets & credentials
+.env
+.credentials/
+
+# Python
+.venv/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Runtime data
+.sessions/
+.memories/
+/LOGS/
+
+# Eval runs (the history file is kept to track results over time)
+evals/results/*
+!evals/results/history.csv
+!evals/results/.gitkeep
+
+# Dev / scratch files
+test.py
+observe.txt
+
+# Claude Code
+.claude/
+.claude/**
+.claudeignore
+# Codex
+.codex
+
+# Project-specific ignored dirs
+SUMMARY/
+TODO/
+Archive/
+progress/
+

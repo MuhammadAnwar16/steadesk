@@ -1,0 +1,8 @@
+title: Read a field from a JSON API
+category: web
+tags: [medium, network]
+max_steps: 8
+prompt: >
+  Fetch https://httpbin.org/json and write the slideshow's title to {workdir}/title.txt.
+checks:
+  - file_contains: {path: title.txt, text: "Sample Slide Show"}

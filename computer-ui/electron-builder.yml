@@ -1,0 +1,64 @@
+appId: com.steadesk.app
+productName: Steadesk
+directories:
+  buildResources: build
+files:
+  - '!**/.vscode/*'
+  - '!src/*'
+  - '!scripts/*'
+  - '!resources/icon.{icns,ico}'
+  - '!electron.vite.config.{js,ts,mjs,cjs}'
+  - '!vitest.config.ts'
+  - '!{e2e,test-results}/*'
+  - '!{.eslintcache,eslint.config.mjs,.prettierignore,.prettierrc.yaml,dev-app-update.yml,CHANGELOG.md,README.md}'
+  - '!{.env,.env.*,.npmrc,pnpm-lock.yaml}'
+  - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
+asarUnpack:
+  - resources/**
+# Bundled Python backend (PyInstaller one-folder build). Main spawns
+# <resources>/backend/steadesk-backend[.exe]. Build it first with
+# `npm run build:backend` (the dist:* scripts do). If the folder is missing,
+# electron-builder only warns "file source doesn't exist" and the app falls
+# back to an external backend at 127.0.0.1:8000.
+extraResources:
+  - from: ../computer-agent/dist/steadesk-backend
+    to: backend
+    filter:
+      - '**/*'
+win:
+  icon: resources/icon.ico
+  executableName: Steadesk
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  artifactName: ${name}-${version}-setup.${ext}
+  shortcutName: ${productName}
+  uninstallDisplayName: ${productName}
+  createDesktopShortcut: always
+mac:
+  icon: resources/icon.icns
+  notarize: false
+  # PyInstaller output is per-architecture: `npm run dist:mac` builds the DMG
+  # for the host arch only (--arm64 or --x64), matching the backend it just built.
+  # An arch listed here would be built too, whatever the command line says.
+  target:
+    - dmg
+    - zip # what automatic updates download
+dmg:
+  artifactName: ${name}-${version}-${arch}.${ext}
+linux:
+  icon: resources/icon.png
+  target:
+    - AppImage
+    - snap
+    - deb
+  maintainer: Steadesk
+  category: Utility
+appImage:
+  artifactName: ${name}-${version}.${ext}
+npmRebuild: false
+# Without this, electron-builder takes the git remote as the place installed apps
+# get updates from. scripts/dist.mjs sets the real address from STEADESK_UPDATE_URL.
+publish: null

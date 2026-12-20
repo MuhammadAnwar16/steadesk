@@ -1,0 +1,12 @@
+title: Most common word
+category: shell
+tags: [medium]
+max_steps: 8
+setup:
+  - write_file:
+      path: speech.txt
+      content: "Ship it. Test it, then ship it again. Teams that ship small changes ship often. Ship!"
+prompt: >
+  Which word appears most often in {workdir}/speech.txt, ignoring case and punctuation?
+checks:
+  - answer_contains: ship

@@ -1,0 +1,20 @@
+# Secrets and local settings
+.env
+.env.*
+.credentials/
+*.pem
+*.p12
+*.key
+
+# Local data
+.sessions/
+.memories/
+/computer-agent/LOGS/
+
+# Editors, tools, systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.claude/
+.codex

@@ -1,0 +1,17 @@
+title: Add a summary sheet
+category: excel
+tags: [medium]
+max_steps: 12
+setup:
+  - xlsx:
+      path: sales.xlsx
+      sheets:
+        Data: [[Region, Revenue], [North, 250], [South, 300], [East, 150], [West, 300]]
+prompt: >
+  In {workdir}/sales.xlsx, add a new sheet named Summary. In it, put "Best region" in A1 and the
+  name of the region with the highest revenue in B1; if there is a tie, list the one that comes
+  first in the Data sheet. Save the workbook.
+checks:
+  - xlsx_sheet_exists: {path: sales.xlsx, sheet: Summary}
+  - xlsx_cell: {path: sales.xlsx, sheet: Summary, cell: A1, equals: Best region}
+  - xlsx_cell: {path: sales.xlsx, sheet: Summary, cell: B1, equals: South}

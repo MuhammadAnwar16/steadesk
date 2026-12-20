@@ -1,0 +1,13 @@
+title: Merge three files in order
+category: files
+tags: [easy]
+max_steps: 8
+setup:
+  - write_file: {path: part1.txt, content: "Chapter 1\n"}
+  - write_file: {path: part2.txt, content: "Chapter 2\n"}
+  - write_file: {path: part3.txt, content: "Chapter 3\n"}
+prompt: >
+  Combine part1.txt, part2.txt and part3.txt from {workdir}, in that order, into a new file
+  book.txt in the same folder.
+checks:
+  - file_lines: {path: book.txt, lines: ["Chapter 1", "Chapter 2", "Chapter 3"]}

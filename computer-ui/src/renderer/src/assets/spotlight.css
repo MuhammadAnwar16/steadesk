@@ -1,0 +1,22 @@
+@import './tokens.css';
+@import './base.css';
+@import './app.css';
+
+/* The quick-entry window is transparent; only the panel is drawn. */
+.spotlight {
+  padding: 12px 24px 32px;
+}
+
+.spotlight .composer {
+  box-shadow: var(--shadow-pop);
+}
+
+.spotlight-hint {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  padding-left: 8px;
+  color: var(--text-faint);
+  font-size: var(--text-sm);
+}

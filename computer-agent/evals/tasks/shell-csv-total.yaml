@@ -1,0 +1,12 @@
+title: Total a column in a CSV
+category: shell
+tags: [easy]
+max_steps: 8
+setup:
+  - csv:
+      path: orders.csv
+      rows: [[order, customer, amount], [1001, Ana, 120.50], [1002, Bo, 99.50], [1003, Cy, 30], [1004, Ana, 250]]
+prompt: >
+  What is the total of the amount column in {workdir}/orders.csv? Answer with the number.
+checks:
+  - answer_matches: '(?<![\d.])500(\.0+)?(?![\d.])'

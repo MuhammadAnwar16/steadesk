@@ -1,0 +1,15 @@
+title: Add a total row
+category: excel
+tags: [medium]
+max_steps: 12
+setup:
+  - xlsx:
+      path: sales.xlsx
+      sheets:
+        Data: [[Region, Revenue], [North, 250], [South, 300], [East, 150], [West, 300]]
+prompt: >
+  In {workdir}/sales.xlsx, on the Data sheet, add a row right below the data with "Total" in
+  column A and the sum of the revenue in column B. Save the workbook.
+checks:
+  - xlsx_cell: {path: sales.xlsx, sheet: Data, cell: A6, equals: Total}
+  - xlsx_cell: {path: sales.xlsx, sheet: Data, cell: B6, equals: 1000}

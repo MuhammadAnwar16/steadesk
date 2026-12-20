@@ -1,0 +1,11 @@
+title: Type into TextEdit and save as plain text
+category: desktop
+platforms: [macos]
+tags: [hard, gui]
+max_steps: 25
+timeout_s: 420
+prompt: >
+  Using the TextEdit app, create a new document, type "Steadesk was here", and save it as a plain
+  text file named note.txt in the folder {workdir}. Then close the document.
+checks:
+  - file_contains: {path: note.txt, text: "Steadesk was here"}

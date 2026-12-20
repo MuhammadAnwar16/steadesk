@@ -1,0 +1,16 @@
+title: Count files by type, recursively
+category: shell
+tags: [medium]
+max_steps: 10
+setup:
+  - write_file: {path: docs/index.md, content: "# Home"}
+  - write_file: {path: docs/guide/setup.md, content: "# Setup"}
+  - write_file: {path: docs/guide/usage.md, content: "# Usage"}
+  - write_file: {path: docs/guide/img/diagram.png, content: "png"}
+  - write_file: {path: docs/api/reference.md, content: "# API"}
+  - write_file: {path: docs/api/notes.txt, content: "notes"}
+prompt: >
+  How many Markdown (.md) files are inside {workdir}/docs, including all subfolders?
+  Write just the number to {workdir}/count.txt.
+checks:
+  - file_equals: {path: count.txt, text: "4"}

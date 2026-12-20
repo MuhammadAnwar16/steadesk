@@ -1,0 +1,14 @@
+title: Find the largest file in a folder tree
+category: files
+tags: [medium]
+max_steps: 10
+setup:
+  - write_file: {path: a/small.bin, size_kb: 12}
+  - write_file: {path: a/b/video-export.mov, size_kb: 2048}
+  - write_file: {path: c/archive.zip, size_kb: 900}
+  - write_file: {path: readme.txt, content: "hi"}
+prompt: >
+  Which file is the largest anywhere inside {workdir} (including subfolders)?
+  Answer with its file name.
+checks:
+  - answer_contains: video-export.mov

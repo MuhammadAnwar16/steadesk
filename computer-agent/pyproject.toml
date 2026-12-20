@@ -1,0 +1,77 @@
+[project]
+name = "steadesk"
+version = "0.1.0"
+description = "Steadesk: a desktop AI agent for macOS and Windows that asks before it changes things"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md", "licenses/*"]
+requires-python = ">=3.13"
+dependencies = [
+    # root project deps
+    "anthropic>=0.83.0",
+    "pillow>=12.1.1",
+    "pyautogui>=0.9.54",
+    "python-dotenv>=1.2.1",
+    "pywin32>=311; sys_platform == 'win32'",
+    # steadesk package deps
+    "rapidfuzz>=3.12.0",
+    "markdownify>=1.2.2",
+    "psutil>=7.2.2",
+    "pydantic>=2.12.5",
+    "rich>=14.3.3",
+    "tabulate>=0.9.0",
+    "uuid7>=0.1.0",
+    "posthog>=7.8.0",
+    "openai>=2.21.0",
+    "comtypes>=1.4.15; sys_platform == 'win32'",
+    "fastapi[standard]>=0.129.0",
+    "uvicorn[standard]>=0.41.0",
+    "playwright>=1.49.0",
+    # MCP connector system
+    "mcp[cli]>=1.26.0,<2",  # 2.x renamed the APIs used here
+    "cryptography>=44.0.0",
+    "keyring>=25.0.0",
+    "httpx>=0.28.0",
+    # Web tools (search + fetch)
+    "readability-lxml>=0.8.1",
+    # Excel: openpyxl works everywhere on files; xlwings drives a live Excel window (Windows)
+    "openpyxl>=3.1.5",
+    "xlwings>=0.33.0; sys_platform == 'win32'",
+    # macOS desktop control (window list, running apps, screenshots)
+    "pyobjc-framework-Quartz>=11.0; sys_platform == 'darwin'",
+    "pyobjc-framework-Cocoa>=11.0; sys_platform == 'darwin'",
+    # CLI provider/model configuration
+    "InquirerPy>=0.3.4",
+    "pyobjc-framework-applicationservices>=11.0 ; sys_platform == 'darwin'",
+]
+
+[dependency-groups]
+# Installed by `uv sync` (uv includes the dev group by default).
+dev = [
+    "pytest>=8.3",
+    "pyinstaller>=6.11",
+    "pyyaml>=6.0",   # eval task files (evals/)
+    "ruff>=0.8",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+# The vendored UI Automation fork is third-party code kept as-is.
+extend-exclude = ["steadesk/uia", "LOGS", ".sessions", "evals/results"]
+
+[tool.ruff.lint]
+# Bug-catching rules only: pycodestyle errors/warnings, pyflakes, and a few bugbear
+# checks. Import sorting and pyupgrade rewrites are deliberately off: they would churn
+# Windows-only modules whose import order can't be re-tested on every change.
+select = ["E", "F", "W", "B006", "B904"]
+ignore = [
+    "E501",   # long lines: prompts and tool descriptions are long strings
+    "E731",   # small lambdas are used deliberately
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E402", "E702"]   # stubs before imports; compact one-line fixtures
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

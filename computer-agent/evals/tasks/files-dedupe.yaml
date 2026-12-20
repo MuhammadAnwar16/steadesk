@@ -1,0 +1,13 @@
+title: Remove duplicate lines, keeping order
+category: files
+tags: [medium]
+max_steps: 10
+setup:
+  - write_file:
+      path: emails.txt
+      content: "ana@example.com\nbo@example.com\nana@example.com\ncy@example.com\nbo@example.com\n"
+prompt: >
+  Write the unique lines of {workdir}/emails.txt to {workdir}/unique.txt, keeping the order in
+  which each first appears.
+checks:
+  - file_lines: {path: unique.txt, lines: [ana@example.com, bo@example.com, cy@example.com]}

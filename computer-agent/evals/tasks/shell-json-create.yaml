@@ -1,0 +1,9 @@
+title: Write a JSON settings file
+category: shell
+tags: [easy]
+max_steps: 8
+prompt: >
+  Create {workdir}/settings.json holding a JSON object with theme set to the string "dark",
+  fontSize set to the number 14 and autosave set to true.
+checks:
+  - json_equals: {path: settings.json, value: {theme: dark, fontSize: 14, autosave: true}}

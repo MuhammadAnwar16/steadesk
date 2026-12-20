@@ -1,0 +1,20 @@
+title: Move images into a subfolder
+category: files
+tags: [medium]
+max_steps: 12
+setup:
+  - write_file: {path: beach.jpg, content: "jpg"}
+  - write_file: {path: logo.png, content: "png"}
+  - write_file: {path: cat.JPG, content: "jpg"}
+  - write_file: {path: notes.txt, content: "notes"}
+  - write_file: {path: invoice.pdf, content: "pdf"}
+prompt: >
+  In the folder {workdir}, create a folder named images and move every image file
+  (jpg and png, any letter case) into it. Leave the other files where they are.
+checks:
+  - file_exists: images/beach.jpg
+  - file_exists: images/logo.png
+  - file_exists: images/cat.JPG
+  - file_exists: notes.txt
+  - file_exists: invoice.pdf
+  - file_absent: beach.jpg

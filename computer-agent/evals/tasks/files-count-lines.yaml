@@ -1,0 +1,12 @@
+title: Count lines in a file
+category: files
+tags: [easy]
+max_steps: 8
+setup:
+  - write_file:
+      path: poem.txt
+      content: "one\ntwo\nthree\nfour\nfive\nsix\nseven\n"
+prompt: >
+  Count the lines in {workdir}/poem.txt and write just the number to {workdir}/count.txt.
+checks:
+  - file_equals: {path: count.txt, text: "7"}

@@ -1,0 +1,14 @@
+title: Update one cell found by its label
+category: excel
+tags: [easy]
+max_steps: 10
+setup:
+  - xlsx:
+      path: prices.xlsx
+      sheets:
+        Products: [[Product, Price], [Gadget, 4.5], [Widget, 12], [Doohickey, 7.25]]
+prompt: >
+  In {workdir}/prices.xlsx, change the price of Widget to 19.99 and save the workbook.
+checks:
+  - xlsx_cell: {path: prices.xlsx, sheet: Products, cell: B3, approx: 19.99, tolerance: 0.001}
+  - xlsx_cell: {path: prices.xlsx, sheet: Products, cell: B2, approx: 4.5, tolerance: 0.001}

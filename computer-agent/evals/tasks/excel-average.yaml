@@ -1,0 +1,15 @@
+title: Compute an average
+category: excel
+tags: [medium]
+max_steps: 12
+setup:
+  - xlsx:
+      path: scores.xlsx
+      sheets:
+        Scores: [[Student, Score], [Ana, 82], [Bo, 91], [Cy, 77], [Dee, 88], [Eli, 95]]
+prompt: >
+  In {workdir}/scores.xlsx on the Scores sheet, put "Average" in D1 and the average score in D2.
+  Save the workbook.
+checks:
+  - xlsx_cell: {path: scores.xlsx, sheet: Scores, cell: D1, equals: Average}
+  - xlsx_cell: {path: scores.xlsx, sheet: Scores, cell: D2, approx: 86.6, tolerance: 0.05}
