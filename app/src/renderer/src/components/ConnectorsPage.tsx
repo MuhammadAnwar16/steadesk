@@ -123,18 +123,20 @@ export default function ConnectorsPage() {
     }
   }
 
-  const refreshStatuses = useCallback(async () => {
-    try {
-      const list = await fetchConnectors()
-      setStatuses(list)
-      setLoadState('ready')
-    } catch {
-      setLoadState('unreachable')
-    }
-  }, [])
+  const refreshStatuses = useCallback(
+    () =>
+      fetchConnectors().then(
+        (list) => {
+          setStatuses(list)
+          setLoadState('ready')
+        },
+        () => setLoadState('unreachable')
+      ),
+    []
+  )
 
   useEffect(() => {
-    refreshStatuses()
+    void refreshStatuses()
     const polls = pollsRef.current
     return () => {
       for (const p of polls.values()) {
