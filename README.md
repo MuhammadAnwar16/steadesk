@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="computer-ui/resources/icon.png" width="96" alt="">
+<img src="app/resources/icon.png" width="96" alt="">
 
 # Steadesk
 
@@ -16,7 +16,7 @@
 
 Describe a task. Steadesk reads the screen, runs commands, edits files and spreadsheets, and uses the browser to get it done. Before it changes anything, it asks you.
 
-![Steadesk totals three invoices, then waits for approval before moving files](computer-agent/docs/demo.gif)
+![Steadesk totals three invoices, then waits for approval before moving files](agent/docs/demo.gif)
 
 <sub>The app, tools and approval are real, and the files really move. The model's replies are scripted so the recording is repeatable ([how it's made](CONTRIBUTING.md#recording-the-demo)).</sub>
 
@@ -38,10 +38,10 @@ There are no installers to download yet, so run it from source. You need [Git](h
 
 ```bash
 git clone https://github.com/MuhammadAnwar16/steadesk.git
-cd steadesk/computer-agent
+cd steadesk/agent
 uv sync
 
-cd ../computer-ui
+cd ../app
 npm install
 npm run dev          # opens the app and starts the backend for you
 ```
@@ -54,16 +54,16 @@ The app asks for your API key on first run and saves it in the system keychain.
 
 **Windows** needs no extra permissions. The shell tool uses PowerShell.
 
-**More:** [use it in a terminal, change provider or settings](computer-agent/README.md) · [connect GitHub, Linear, Notion, Google or Spotify](computer-agent/docs/connectors.md) · [build an installer](computer-ui/README.md#test-and-build)
+**More:** [use it in a terminal, change provider or settings](agent/README.md) · [connect GitHub, Linear, Notion, Google or Spotify](agent/docs/connectors.md) · [build an installer](app/README.md#test-and-build)
 
 ## How it works
 
 ```mermaid
 flowchart LR
-  subgraph app["Desktop app (computer-ui/)"]
+  subgraph app["Desktop app (app/)"]
     UI["Chat, approvals,<br/>live view, replay"]
   end
-  subgraph backend["Local backend (computer-agent/)"]
+  subgraph backend["Local backend (agent/)"]
     API["FastAPI on 127.0.0.1<br/>token on every request"]
     LOOP["Agent loop"]
     GATE{"Risk policy"}
@@ -85,9 +85,9 @@ The loop sends the conversation to the model, checks each tool call it returns a
 
 | Folder | What's in it |
 |---|---|
-| [`computer-agent/`](computer-agent) | The agent, tools, safety policy and local API. Python, FastAPI |
-| [`computer-agent/evals/`](computer-agent/evals) | 29 real tasks with automatic checks. No results published yet |
-| [`computer-ui/`](computer-ui) | The desktop app. Electron, React, TypeScript |
+| [`agent/`](agent) | The agent, tools, safety policy and local API. Python, FastAPI |
+| [`agent/evals/`](agent/evals) | 29 real tasks with automatic checks. No results published yet |
+| [`app/`](app) | The desktop app. Electron, React, TypeScript |
 
 ## Safety
 
@@ -117,4 +117,4 @@ Want to help with one? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 [MIT](LICENSE). You can use, change and sell it. In return, keep the copyright and license notice in copies or substantial parts of the code.
 
-Parts are adapted from [Windows-Use](https://github.com/CursorTouch/Windows-Use), [Python-UIAutomation-for-Windows](https://github.com/yinkaisheng/Python-UIAutomation-for-Windows) (Apache 2.0) and [OpenClaw](https://github.com/openclaw/openclaw); see [THIRD_PARTY_NOTICES.md](computer-agent/THIRD_PARTY_NOTICES.md). Connector logos belong to their owners and aren't covered by this license.
+Parts are adapted from [Windows-Use](https://github.com/CursorTouch/Windows-Use), [Python-UIAutomation-for-Windows](https://github.com/yinkaisheng/Python-UIAutomation-for-Windows) (Apache 2.0) and [OpenClaw](https://github.com/openclaw/openclaw); see [THIRD_PARTY_NOTICES.md](agent/THIRD_PARTY_NOTICES.md). Connector logos belong to their owners and aren't covered by this license.

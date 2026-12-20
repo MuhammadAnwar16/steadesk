@@ -17,52 +17,52 @@ git clone https://github.com/<your-username>/steadesk.git
 cd steadesk
 git switch -c my-change
 
-(cd computer-agent && uv sync)
-(cd computer-ui && npm install)
+(cd agent && uv sync)
+(cd app && npm install)
 ```
 
-`npm run dev` in `computer-ui` starts the app and the backend. If Electron fails to start, newer npm may have skipped its install script: run `npm approve-scripts electron esbuild && npm rebuild`.
+`npm run dev` in `app` starts the app and the backend. If Electron fails to start, newer npm may have skipped its install script: run `npm approve-scripts electron esbuild && npm rebuild`.
 
 ## Find your way around
 
 | To change | Look in |
 |---|---|
-| What needs approval | `computer-agent/steadesk/safety/` |
-| A tool, such as files or Excel | `computer-agent/steadesk/orchestrator/tools/` |
-| Clicking, typing, screenshots | `computer-agent/steadesk/platform/` |
-| A model provider | `computer-agent/steadesk/llms/` |
-| A connector | `computer-agent/steadesk/plugins/catalog.py` |
-| The local API | `computer-agent/steadesk/api/` |
-| The app's screens | `computer-ui/src/renderer/` |
-| The app's windows, and starting the backend | `computer-ui/src/main/` |
+| What needs approval | `agent/steadesk/safety/` |
+| A tool, such as files or Excel | `agent/steadesk/orchestrator/tools/` |
+| Clicking, typing, screenshots | `agent/steadesk/platform/` |
+| A model provider | `agent/steadesk/llms/` |
+| A connector | `agent/steadesk/plugins/catalog.py` |
+| The local API | `agent/steadesk/api/` |
+| The app's screens | `app/src/renderer/` |
+| The app's windows, and starting the backend | `app/src/main/` |
 
-The full guides are [computer-agent/AGENTS.md](computer-agent/AGENTS.md) and [computer-ui/AGENTS.md](computer-ui/AGENTS.md).
+The full guides are [agent/AGENTS.md](agent/AGENTS.md) and [app/AGENTS.md](app/AGENTS.md).
 
 ## Check your change
 
 None of these need an API key or cost money.
 
 ```bash
-# in computer-agent
+# in agent
 uv run ruff check .
 uv run python -m pytest -q
 
-# in computer-ui
+# in app
 npm run lint
 npm test
 npm run build        # includes the type check
 npm run test:e2e     # the built app against a mock backend
 ```
 
-CI runs the same checks on macOS and Windows. The evaluation tasks in [`evals/`](computer-agent/evals/README.md) use a real model, are billed to your key and **approve changes automatically**, so run them only if you mean to, on a development machine or VM.
+CI runs the same checks on macOS and Windows. The evaluation tasks in [`evals/`](agent/evals/README.md) use a real model, are billed to your key and **approve changes automatically**, so run them only if you mean to, on a development machine or VM.
 
 ## Rules that matter here
 
 1. **When in doubt, ask the user.** An action that isn't known to be read-only needs approval. Don't widen what runs unattended without a test for the risky cases.
-2. **Safety changes need tests.** Include the bypass you are preventing. See `computer-agent/tests/test_safety.py`.
+2. **Safety changes need tests.** Include the bypass you are preventing. See `agent/tests/test_safety.py`.
 3. **Keep OS-specific code in `platform/`.** The rest of the backend must import on both systems.
 4. **Keep private data out.** No keys, personal paths, real names or screenshots of your own desktop in code, tests, issues or commits.
-5. **Credit what you copy.** Third-party code needs a compatible license and an entry in [THIRD_PARTY_NOTICES.md](computer-agent/THIRD_PARTY_NOTICES.md).
+5. **Credit what you copy.** Third-party code needs a compatible license and an entry in [THIRD_PARTY_NOTICES.md](agent/THIRD_PARTY_NOTICES.md).
 
 ## Open a pull request
 
@@ -73,7 +73,7 @@ CI runs the same checks on macOS and Windows. The evaluation tasks in [`evals/`]
 
 ## Recording the demo
 
-On macOS, in `computer-ui`: `npm run build && npm run demo:record`. It runs the real app and backend in a temporary home folder with a scripted model ([demo/server.py](computer-agent/demo/server.py)), so it needs no API key and doesn't touch your files.
+On macOS, in `app`: `npm run build && npm run demo:record`. It runs the real app and backend in a temporary home folder with a scripted model ([demo/server.py](agent/demo/server.py)), so it needs no API key and doesn't touch your files.
 
 ## License
 

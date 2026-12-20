@@ -1,7 +1,7 @@
 # Steadesk desktop app: developer guide
 
 ## What this repo is
-Electron desktop app (Windows + macOS) — the GUI for the **Steadesk AI agent**. The agent runs on a separate Python backend (`../computer-agent/`), which the main process launches itself (see **Backend process**). This repo is the frontend only.
+Electron desktop app (Windows + macOS) — the GUI for the **Steadesk AI agent**. The agent runs on a separate Python backend (`../agent/`), which the main process launches itself (see **Backend process**). This repo is the frontend only.
 
 ## Stack
 - **Electron 39** + **electron-vite 5** (multi-page: `index.html` + `spotlight.html`)
@@ -111,7 +111,7 @@ WebSocket frame types:
 Resolution on startup (and on `backend:restart`):
 1. `STEADESK_BACKEND_URL` set → **external** mode: nothing spawned; token = `STEADESK_TOKEN` env or `$STEADESK_HOME|~/.steadesk/api_token` (re-read every call).
 2. Packaged (`app.isPackaged`) → spawn `<resources>/backend/steadesk-backend[.exe]` (PyInstaller one-folder build).
-3. Dev → spawn `STEADESK_BACKEND_CMD` (default `uv run python server.py`; split shell-free, quotes honoured) in `STEADESK_BACKEND_DIR` (default `../computer-agent`). On Windows `shell: true` is used only when the command resolves to a `.cmd`/`.bat` shim.
+3. Dev → spawn `STEADESK_BACKEND_CMD` (default `uv run python server.py`; split shell-free, quotes honoured) in `STEADESK_BACKEND_DIR` (default `../agent`). On Windows `shell: true` is used only when the command resolves to a `.cmd`/`.bat` shim.
 4. Spawn fails (ENOENT, missing dir…) → external mode at `http://127.0.0.1:8000` + token file; the reason is logged.
 
 Managed mode picks a free port (bind :0), generates a token (`randomBytes(32).toString('base64url')`, never written to disk) and passes `STEADESK_PORT` / `STEADESK_TOKEN` (+ inherited env, `PYTHONUNBUFFERED=1`). Main polls `GET /api/health` with the bearer token every 300ms (90s timeout): status `starting` → `ready` | `failed` (error + log path; early exit reports the exit code and last output lines). External mode also accepts a 404 from `/api/health` (older backends).
@@ -190,16 +190,16 @@ window.windowAPI.openSystemSettings(url) → Promise<boolean> // IPC system:open
 
 ## Dev commands
 ```bash
-npm run dev            # electron-vite dev server + Electron (spawns the backend: uv run python server.py in ../computer-agent)
+npm run dev            # electron-vite dev server + Electron (spawns the backend: uv run python server.py in ../agent)
 npm run build          # typecheck + full prod build
 npm run typecheck      # TS check only (no emit)
 npm run lint           # eslint (flat config in eslint.config.mjs)
 npm test               # vitest run: unit tests (src/**/*.test.ts), plain Node, ~1s
 npm run test:e2e       # Electron smoke test; needs `npm run build` first (runs the built out/)
-npm run demo:record    # macOS: README GIF/screenshots from ../computer-agent/demo (scripted model, no key)
+npm run demo:record    # macOS: README GIF/screenshots from ../agent/demo (scripted model, no key)
 python scripts/make-icon.py  # app icons in resources/
 npm run format         # prettier --write . (not enforced by lint; see below)
-npm run build:backend  # scripts/build-backend.mjs → uv run pyinstaller steadesk-backend.spec --noconfirm in ../computer-agent
+npm run build:backend  # scripts/build-backend.mjs → uv run pyinstaller steadesk-backend.spec --noconfirm in ../agent
 npm run dist:mac       # build:backend + build + electron-builder --mac --<host arch> (DMG)
 npm run dist:win       # build:backend + build + electron-builder --win --x64 (NSIS)
 ```
@@ -213,13 +213,13 @@ Env knobs: `STEADESK_BACKEND_URL` (use an already-running backend), `STEADESK_BA
 - **CI** (`.github/workflows/ci.yml`): `macos-latest` + `windows-latest`, Node from `.nvmrc` (22), npm cache; `npm ci` → lint → typecheck → `npm test` → build → `test:e2e`; uploads `test-results/` on failure.
 
 ## Packaging (`electron-builder.yml`)
-- `extraResources`: `../computer-agent/dist/steadesk-backend` → `backend` in the app's resources. **Run `npm run build:backend` first** (the `dist:*` scripts do): if the folder is missing electron-builder only warns ("file source doesn't exist") and the packaged app falls back to an external backend at :8000.
+- `extraResources`: `../agent/dist/steadesk-backend` → `backend` in the app's resources. **Run `npm run build:backend` first** (the `dist:*` scripts do): if the folder is missing electron-builder only warns ("file source doesn't exist") and the packaged app falls back to an external backend at :8000.
 - mac: `dmg` + `zip` (what updates download) for the host arch, passed by `dist.mjs`. Don't list an `arch` in the config: it is built as well, with the wrong backend inside.
 - Updates: `STEADESK_UPDATE_URL` when packaging writes `app-update.yml`. Keep `publish: null`, or electron-builder uses the git remote as the feed. `--mac dir` never writes the file, so test with `zip`. win: `nsis` x64.
 
 ## Connectors page
 - Lists only what `GET /api/connectors/` returns; `utils/connectorMeta.ts` adds logos and descriptions. The search box appears from 9 connectors.
-- `token` connectors show a paste form; the others open `auth_url` in the browser and poll until connected or failed (5 min limit, stops on unmount). `missing` settings are explained in `../computer-agent/docs/connectors.md`. Disconnect asks first.
+- `token` connectors show a paste form; the others open `auth_url` in the browser and poll until connected or failed (5 min limit, stops on unmount). `missing` settings are explained in `../agent/docs/connectors.md`. Disconnect asks first.
 
 ## Keyboard
 - Application menu: ⌘/Ctrl + N new task, K search, B sidebar, . stop, comma settings, Shift+C connectors. Global: ⌘/Ctrl+Shift+Space quick entry; ⌘/Ctrl+Shift+. stop (only while a task runs).

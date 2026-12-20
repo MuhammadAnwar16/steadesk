@@ -290,7 +290,7 @@ tree /f /a
 
 - **Add a new MCP connector:**
   - Add a `ConnectorDef` to `CATALOG` in `steadesk/plugins/catalog.py`; it appears in `GET /api/connectors`
-  - Logo and description: `utils/connectorMeta.ts` in computer-ui. Setup steps: `docs/connectors.md`
+  - Logo and description: `src/renderer/src/utils/connectorMeta.ts` in `app/`. Setup steps: `docs/connectors.md`
 
 
 ## API Contract (for frontend)

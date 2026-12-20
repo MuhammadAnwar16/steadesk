@@ -6,7 +6,7 @@
  *   1. STEADESK_BACKEND_URL set  → external mode (no spawn, token from STEADESK_TOKEN / token file)
  *   2. app.isPackaged          → spawn <resources>/backend/steadesk-backend[.exe]
  *   3. dev                     → spawn STEADESK_BACKEND_CMD (default `uv run python server.py`)
- *                                in STEADESK_BACKEND_DIR (default ../computer-agent)
+ *                                in STEADESK_BACKEND_DIR (default ../agent)
  *   Spawn failure (ENOENT…)    → external mode at http://127.0.0.1:8000 + token file
  */
 import { app, BrowserWindow } from 'electron'
@@ -174,7 +174,7 @@ function resolveLaunchPlan(): LaunchPlan {
   const [command, ...args] = splitCommand(raw)
   const cwd = process.env['STEADESK_BACKEND_DIR']?.trim()
     ? resolve(process.env['STEADESK_BACKEND_DIR']!.trim())
-    : resolve(app.getAppPath(), '..', 'computer-agent')
+    : resolve(app.getAppPath(), '..', 'agent')
   return { command, args, cwd, label: raw }
 }
 

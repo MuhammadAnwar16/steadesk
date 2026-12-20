@@ -9,7 +9,7 @@
 # Local data
 .sessions/
 .memories/
-/computer-agent/LOGS/
+/agent/LOGS/
 
 # Editors, tools, systems
 .DS_Store

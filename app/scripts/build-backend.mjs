@@ -1,12 +1,12 @@
-// Builds the bundled Python backend (PyInstaller one-folder app) in ../computer-agent.
-// Output: ../computer-agent/dist/steadesk-backend/ — copied into the app by electron-builder (extraResources).
+// Builds the bundled Python backend (PyInstaller one-folder app) in ../agent.
+// Output: ../agent/dist/steadesk-backend/ — copied into the app by electron-builder (extraResources).
 import { spawnSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const backendDir = resolve(process.env.STEADESK_BACKEND_DIR || resolve(root, '..', 'computer-agent'))
+const backendDir = resolve(process.env.STEADESK_BACKEND_DIR || resolve(root, '..', 'agent'))
 const spec = resolve(backendDir, 'steadesk-backend.spec')
 
 if (!existsSync(spec)) {
