@@ -21,7 +21,7 @@ asarUnpack:
 # electron-builder only warns "file source doesn't exist" and the app falls
 # back to an external backend at 127.0.0.1:8000.
 extraResources:
-  - from: ../computer-agent/dist/steadesk-backend
+  - from: ../agent/dist/steadesk-backend
     to: backend
     filter:
       - '**/*'

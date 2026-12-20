@@ -1,6 +1,6 @@
 // npm run dist:mac | dist:win — build the backend, build the app, then package
 // it for that OS. macOS packages only the host arch, because the PyInstaller
-// backend in ../computer-agent/dist is built for the host arch.
+// backend in ../agent/dist is built for the host arch.
 import { spawnSync } from 'node:child_process'
 
 const os = process.argv[2]

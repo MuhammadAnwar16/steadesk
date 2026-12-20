@@ -1,10 +1,10 @@
 // npm run demo:record — records the README demo GIF (macOS).
 //
-// Launches the built app against ../computer-agent/demo/server.py: the real
+// Launches the built app against ../agent/demo/server.py: the real
 // backend, tools and approval flow on a throwaway home folder, with only the
 // model's replies scripted. No API key or cost, and it never touches the real
 // mouse, keyboard or screen (frames are captured from the app's own page).
-// Writes ../computer-agent/docs/demo.gif, plus approval.png and result.png.
+// Writes ../agent/docs/demo.gif, plus approval.png and result.png.
 // Run `npm run build` first.
 import { _electron as electron } from 'playwright-core'
 import { createRequire } from 'node:module'
@@ -23,14 +23,14 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const BACKEND = resolve(ROOT, '..', 'computer-agent')
+const BACKEND = resolve(ROOT, '..', 'agent')
 const PYTHON = join(BACKEND, '.venv', 'bin', 'python')
 const DOCS = join(BACKEND, 'docs')
 const PROMPT = 'Total the invoices in Downloads and move the old drafts to an Archive folder'
 
 if (process.platform !== 'darwin') throw new Error('demo:record runs on macOS only')
 if (!existsSync(join(ROOT, 'out', 'main', 'index.js'))) throw new Error('run `npm run build` first')
-if (!existsSync(PYTHON)) throw new Error('run `uv sync` in ../computer-agent first')
+if (!existsSync(PYTHON)) throw new Error('run `uv sync` in ../agent first')
 
 const tmp = realpathSync.native(mkdtempSync(join(tmpdir(), 'steadesk-demo-')))
 const home = join(tmp, 'home')

@@ -10,7 +10,7 @@ changes. The app shows the model as "Scripted demo" and the cost as "n/a".
 HOME is pointed at STEADESK_DEMO_HOME before anything else loads, and chats and
 logs go there too, so your own files, chats and shell profile are not used.
 macOS only (the script uses zsh commands). Normally started by
-`npm run demo:record` in computer-ui.
+`npm run demo:record` in app/.
 """
 
 import os

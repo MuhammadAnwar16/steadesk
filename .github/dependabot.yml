@@ -1,13 +1,13 @@
 version: 2
 updates:
   - package-ecosystem: uv
-    directory: /computer-agent
+    directory: /agent
     schedule: { interval: weekly }
     open-pull-requests-limit: 5
     groups:
       python: { update-types: [minor, patch] }
   - package-ecosystem: npm
-    directory: /computer-ui
+    directory: /app
     schedule: { interval: weekly }
     open-pull-requests-limit: 5
     groups:
