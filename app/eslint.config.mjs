@@ -1,4 +1,5 @@
 import { defineConfig } from 'eslint/config'
+import { version as reactVersion } from 'react'
 import tseslint from '@electron-toolkit/eslint-config-ts'
 import eslintConfigPrettier from '@electron-toolkit/eslint-config-prettier'
 import eslintPluginReact from 'eslint-plugin-react'
@@ -13,7 +14,8 @@ export default defineConfig(
   {
     settings: {
       react: {
-        version: 'detect'
+        // Not 'detect': in eslint-plugin-react 7.37 that calls an API ESLint 10 removed.
+        version: reactVersion
       }
     }
   },
