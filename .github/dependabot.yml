@@ -3,12 +3,24 @@ updates:
   - package-ecosystem: uv
     directory: /agent
     schedule: { interval: weekly }
+    # These major versions need code changes first. Security fixes still come through.
+    ignore:
+      - dependency-name: "mcp*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "anthropic"
+        update-types: ["version-update:semver-major"]
     open-pull-requests-limit: 5
     groups:
       python: { update-types: [minor, patch] }
   - package-ecosystem: npm
     directory: /app
     schedule: { interval: weekly }
+    # These major versions need code changes first. Security fixes still come through.
+    ignore:
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@electron-toolkit/eslint-config-ts"
+        update-types: ["version-update:semver-major"]
     open-pull-requests-limit: 5
     groups:
       npm: { update-types: [minor, patch] }
