@@ -10,6 +10,9 @@ interface Props {
   approval: ApprovalItem
   /** Omitted for read-only cards (earlier turns) */
   onRespond?: (id: string, decision: ApprovalDecision, text?: string) => void
+  /** Whether an answered plan is open. The feed keeps it: the card is recreated when a step arrives. */
+  planOpen?: boolean
+  onPlanToggle?: () => void
 }
 
 /** A click meant for something else must not approve a card that just appeared under it. */
@@ -31,13 +34,18 @@ const OUTCOME = {
 }
 
 /** One quiet line once a request is answered. */
-function Resolved({ approval }: { approval: ApprovalItem }) {
+function Resolved({ approval, planOpen, onPlanToggle }: Props) {
   const { label, icon: Icon } = OUTCOME[approval.decision ?? 'expired']
   if (approval.tool === 'plan') {
     const agreed = approval.decision === 'approve'
     return (
-      <details className="plan-done">
-        <summary>
+      <details className="plan-done" open={planOpen}>
+        <summary
+          onClick={(e) => {
+            e.preventDefault()
+            onPlanToggle?.()
+          }}
+        >
           <ChevronRight size={14} className="chevron" aria-hidden />
           {agreed ? 'The plan you approved' : 'The plan (not approved)'}
         </summary>
@@ -136,7 +144,7 @@ function Pending({ approval, onRespond }: Props) {
 /** Request for the user to allow an action. The agent waits while it is pending. */
 export default function ApprovalCard(props: Props) {
   const { approval } = props
-  if (approval.decision) return <Resolved approval={approval} />
+  if (approval.decision) return <Resolved {...props} />
   return approval.tool === 'plan' ? (
     <PlanCard key={approval.id} {...props} />
   ) : (
