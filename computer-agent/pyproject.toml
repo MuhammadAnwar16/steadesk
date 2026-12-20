@@ -28,7 +28,7 @@ dependencies = [
     "uvicorn[standard]>=0.41.0",
     "playwright>=1.49.0",
     # MCP connector system
-    "mcp[cli]>=1.26.0,<2",  # 2.x renamed the APIs used here
+    "mcp[cli]>=1.26.0,<3",  # 2.x renamed the APIs used here
     "cryptography>=44.0.0",
     "keyring>=25.0.0",
     "httpx>=0.28.0",
