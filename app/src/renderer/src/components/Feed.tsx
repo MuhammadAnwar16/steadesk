@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { ArrowDown, Bookmark, ChevronRight, CircleAlert, CircleStop, Paperclip } from 'lucide-react'
-import type { ApprovalDecision, Turn } from '../types'
+import type { ApprovalDecision, ApprovalItem, Turn } from '../types'
 import { buildSegments, isActive, needsYou, type LiveTurn } from '../utils/turn'
 import { describeAction } from '../utils/actionLabels'
 import { isBudgetStop } from '../utils/usage'
@@ -98,6 +98,7 @@ function TurnView(props: TurnProps) {
   const running = isActive(live)
   // Steps stay open for the task you watched, and for one that has no answer to show.
   const [open, setOpen] = useState(!!live || !turn.result)
+  const [openPlan, setOpenPlan] = useState<string | null>(null)
   const segments = useMemo(
     () => buildSegments(turn.steps, turn.approvals, turn.messages),
     [turn.steps, turn.approvals, turn.messages]
@@ -106,6 +107,15 @@ function TurnView(props: TurnProps) {
   const waiting = turn.approvals?.filter((a) => a.stepIndex >= turn.steps.length) ?? []
   const unread = turn.messages?.filter((m) => m.stepIndex >= turn.steps.length) ?? []
   const interrupted = !running && !turn.result && !turn.error
+  const approvalCard = (key: string, approval: ApprovalItem): React.JSX.Element => (
+    <ApprovalCard
+      key={key}
+      approval={approval}
+      onRespond={onRespond}
+      planOpen={openPlan === approval.id}
+      onPlanToggle={() => setOpenPlan((id) => (id === approval.id ? null : approval.id))}
+    />
+  )
 
   return (
     <article className="turn">
@@ -155,7 +165,7 @@ function TurnView(props: TurnProps) {
             ) : s.kind === 'message' ? (
               <Said key={s.key} text={s.text} />
             ) : s.kind === 'approval' ? (
-              <ApprovalCard key={s.key} approval={s.approval} onRespond={onRespond} />
+              approvalCard(s.key, s.approval)
             ) : (
               <Activity
                 key={s.key}
@@ -172,9 +182,7 @@ function TurnView(props: TurnProps) {
       {unread.map((m, i) => (
         <Said key={i} text={m.text} />
       ))}
-      {waiting.map((a) => (
-        <ApprovalCard key={a.id} approval={a} onRespond={onRespond} />
-      ))}
+      {waiting.map((a) => approvalCard(a.id, a))}
       {live && running && !live.streaming && !live.paused && !needsYou(live) && (
         <Working live={live} />
       )}

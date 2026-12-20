@@ -34,10 +34,11 @@ export default function ReplayViewer({
   const [index, setIndex] = useState(() =>
     Math.min(Math.max(0, initialIndex), Math.max(0, steps.length - 1))
   )
-  const [playing, setPlaying] = useState(false)
+  const [playRequested, setPlaying] = useState(false)
   const [failed, setFailed] = useState<Set<string>>(() => new Set())
 
   const last = steps.length - 1
+  const playing = playRequested && index < last // stops by itself at the end
   const step = steps[index] as AgentStep | undefined
   const { frame, sourceIndex, stale } = useMemo(() => frameForStep(steps, index), [steps, index])
   const src = frame && sessionId ? frameUrl(sessionId, frame) : null
@@ -50,10 +51,6 @@ export default function ReplayViewer({
   // Playback: advance once a second, stop at the end
   useEffect(() => {
     if (!playing) return
-    if (index >= last) {
-      setPlaying(false)
-      return
-    }
     const id = setTimeout(() => go(index + 1), PLAY_INTERVAL_MS)
     return () => clearTimeout(id)
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -79,7 +76,7 @@ export default function ReplayViewer({
 
   const togglePlay = () => {
     if (!playing && index >= last) go(0)
-    setPlaying((p) => !p)
+    setPlaying(!playing)
   }
 
   const about = step?.action && describeAction(step.action)

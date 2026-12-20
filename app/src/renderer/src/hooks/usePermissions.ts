@@ -14,15 +14,17 @@ export function usePermissions(backendReady: boolean) {
   const [busyId, setBusyId] = useState<string | null>(null)
   const missing = !!permissions?.some((p) => !p.granted)
 
-  const check = useCallback(async () => {
-    try {
-      const data = await fetchPermissions()
-      setPermissions(data.permissions)
-      if (data.permissions.some((p) => !p.granted)) setNeeded(true)
-    } catch {
-      // Unreachable: asked again when the backend is ready
-    }
-  }, [])
+  const check = useCallback(
+    () =>
+      fetchPermissions().then(
+        (data) => {
+          setPermissions(data.permissions)
+          if (data.permissions.some((p) => !p.granted)) setNeeded(true)
+        },
+        () => {} // Unreachable: asked again when the backend is ready
+      ),
+    []
+  )
 
   useEffect(() => {
     if (IS_MAC && backendReady) void check()
