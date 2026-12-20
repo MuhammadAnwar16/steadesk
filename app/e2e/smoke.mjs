@@ -113,6 +113,8 @@ try {
   // 3. Approval card → Approve.
   const card = page.getByRole('group', { name: 'Steadesk wants to run a command' })
   await card.waitFor()
+  if (!(await page.getByText('Only old-report.txt').isVisible()))
+    throw new Error('the opened plan closed when the next step arrived')
 
   // Leave the chat while it waits: the sidebar and home screen say so, and
   // coming back shows the same request.

@@ -260,7 +260,7 @@ const server = http.createServer((req, res) => {
 async function runTask(taskId, send) {
   for (const delta of ['Let me ', 'look first.']) {
     send({ type: 'delta', delta })
-    await wait(50)
+    await wait(500) // time for the test to open the plan before the step arrives
   }
   send({
     type: 'step',
