@@ -24,7 +24,7 @@ jobs:
     timeout-minutes: 20
     defaults:
       run:
-        working-directory: computer-agent
+        working-directory: agent
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -33,7 +33,7 @@ jobs:
         with:
           python-version: "3.13"
           enable-cache: true
-          cache-dependency-glob: computer-agent/uv.lock
+          cache-dependency-glob: agent/uv.lock
       - run: uv sync --locked
       - run: uv run ruff check .
       - run: uv run python -m pytest -q
@@ -50,16 +50,16 @@ jobs:
     timeout-minutes: 20
     defaults:
       run:
-        working-directory: computer-ui
+        working-directory: app
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version-file: computer-ui/.nvmrc
+          node-version-file: app/.nvmrc
           cache: npm
-          cache-dependency-path: computer-ui/package-lock.json
+          cache-dependency-path: app/package-lock.json
       # Also downloads the Electron binary (electron's postinstall).
       - run: npm ci
       - run: npm run lint
@@ -73,7 +73,7 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: e2e-failure-${{ matrix.os }}
-          path: computer-ui/test-results/
+          path: app/test-results/
           if-no-files-found: ignore
 
   bundle:
@@ -89,7 +89,7 @@ jobs:
     timeout-minutes: 30
     defaults:
       run:
-        working-directory: computer-agent
+        working-directory: agent
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -98,7 +98,7 @@ jobs:
         with:
           python-version: "3.13"
           enable-cache: true
-          cache-dependency-glob: computer-agent/uv.lock
+          cache-dependency-glob: agent/uv.lock
       - run: uv sync --locked
       - run: uv run pyinstaller steadesk-backend.spec --noconfirm
       - name: Smoke test the bundled server

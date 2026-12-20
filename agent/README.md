@@ -1,6 +1,6 @@
 # Steadesk backend
 
-The agent, its tools and the local API, in Python. The desktop app in [`computer-ui`](../computer-ui) starts it for you. Start with the [main README](../README.md).
+The agent, its tools and the local API, in Python. The desktop app in [`app`](../app) starts it for you. Start with the [main README](../README.md).
 
 ```bash
 uv sync

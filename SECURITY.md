@@ -27,14 +27,14 @@ Steadesk is an agent that can run shell commands, click and type on your desktop
 
 ## Defences in detail
 
-### 1. Local API authentication (`computer-agent/steadesk/api/auth.py`)
+### 1. Local API authentication (`agent/steadesk/api/auth.py`)
 - At startup the backend creates a random 256-bit token and writes it to `~/.steadesk/api_token` (owner-only). Set `STEADESK_TOKEN` to choose it yourself; set `STEADESK_HOME` to move the folder.
 - Every `/api` request needs `Authorization: Bearer <token>`. WebSockets and image URLs, which cannot set headers, pass `?token=`. Comparison is constant-time.
 - The desktop app's main process reads the token file on demand (so backend restarts are picked up) and hands it to the renderer over IPC.
 - CORS allows only the app's origins (`http://localhost:5173` in development, `null` and `file://` for the packaged app, which sends the first on requests and the second on WebSockets). Requests carrying any other `Origin` are refused with 403 even if the token is right.
 - A web page cannot read the token file, so it cannot authenticate. That is the real protection; the origin check is defence in depth (`null` is also the origin of sandboxed iframes, which is why the token is still required).
 
-### 2. Risk tiers and approvals (`computer-agent/steadesk/safety/policy.py`, `computer-agent/steadesk/safety/approvals.py`)
+### 2. Risk tiers and approvals (`agent/steadesk/safety/policy.py`, `agent/steadesk/safety/approvals.py`)
 Before every tool call the agent loop asks the policy for a tier:
 
 | Tier | Runs | Examples |
@@ -49,21 +49,21 @@ Before every tool call the agent loop asks the policy for a tier:
 - In the terminal CLI you get a `y / n / a` prompt; without an interactive terminal the action is denied.
 - **"Work without asking"** lasts for one task. It skips approval for ordinary changes, but deleting, sending, paying, granting access and anything near keys or logins still ask. `blocked` actions still never run. Scheduled tasks never use it.
 - **"Plan first"** shows a plan you can edit before anything happens. It is guidance for the model, not permission: each change still asks.
-- **Clicks, typing and browser actions** (`computer-agent/steadesk/safety/gui.py`) are judged by the control's name, from the accessibility API or the web page, and by what the model says it is about to click. Either one sounding like sending, deleting, paying or granting access is enough to ask. Typing into a terminal is judged as a shell command.
+- **Clicks, typing and browser actions** (`agent/steadesk/safety/gui.py`) are judged by the control's name, from the accessibility API or the web page, and by what the model says it is about to click. Either one sounding like sending, deleting, paying or granting access is enough to ask. Typing into a terminal is judged as a shell command.
 - **Off limits** (Settings): apps, folders and websites Steadesk may not use. Password managers are on the list from the start, and blocked apps are covered in screenshots.
 - **The `files` tool** moves, copies, writes and trashes files so that the changes can be undone from the chat. Deleting means the system Trash. Changes made by shell commands can't be undone this way.
 - When an action is refused, the model is told not to retry it or work around it with another command.
 
-### 3. Path confinement (`computer-agent/steadesk/safety/paths.py`)
+### 3. Path confinement (`agent/steadesk/safety/paths.py`)
 - The memory tool resolves every path inside `<repo>/.memories`. Absolute paths, drive letters, UNC paths, `..` and symlinks that lead outside are rejected.
 - Session ids, which come from API clients and become file names, must match `[A-Za-z0-9_-]{1,64}`.
 - `.sessions/` and `.memories/` are repo-relative, not relative to wherever the process started.
 
-### 4. Browser relay (`computer-agent/steadesk/orchestrator/browser/relay.py`)
+### 4. Browser relay (`agent/steadesk/orchestrator/browser/relay.py`)
 - `/extension` accepts only `chrome-extension://` origins and the pairing token from `~/.steadesk/relay_token`, which you paste into the extension's options page once.
 - `/cdp` and the JSON endpoints require the relay's per-launch token (constant-time comparison).
 
-### 5. Web fetch (`computer-agent/steadesk/orchestrator/tools/web_fetch_tool.py`)
+### 5. Web fetch (`agent/steadesk/orchestrator/tools/web_fetch_tool.py`)
 - Redirects are followed manually, up to 3, and each target is validated before connecting.
 - An address is allowed only if it is globally routable. IPv4-mapped (`::ffff:10.0.0.1`) and 6to4 addresses are unwrapped and checked.
 - Bodies are streamed and cut off at 2 MB.
@@ -73,7 +73,7 @@ Before every tool call the agent loop asks the policy for a tier:
 - `.credentials/` (LLM config, encrypted connector credentials) is created 0700 with 0600 files. Connector credentials are additionally encrypted with a key held in the OS keychain.
 - On Windows, POSIX modes do not apply; files inherit the user-profile ACL.
 
-### 7. Connectors (`computer-agent/steadesk/plugins/`)
+### 7. Connectors (`agent/steadesk/plugins/`)
 - Most connect to the service's own server over HTTPS. Sign-in happens in your browser and returns to a server on 127.0.0.1 that exists only during the sign-in; `state` and PKCE tie the answer to that sign-in.
 - Tokens are refreshed in the background, stored encrypted, and never shown to the model. A local connector starts without the API keys in its environment.
 

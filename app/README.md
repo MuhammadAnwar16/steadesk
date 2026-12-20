@@ -2,9 +2,9 @@
 
 The macOS and Windows app for [Steadesk](../README.md), a desktop AI agent that asks before it changes things. Built with Electron, React and TypeScript.
 
-![An approval card: Steadesk asks before moving files](../computer-agent/docs/approval.png)
+![An approval card: Steadesk asks before moving files](../agent/docs/approval.png)
 
-The app is the interface: chat, editable plans, approval cards, undo for file changes, saved and scheduled tasks, an activity log, a live view of the screen, step replay, and cost and budget controls. The agent itself is the Python backend in `computer-agent`, which the app starts and stops for you.
+The app is the interface: chat, editable plans, approval cards, undo for file changes, saved and scheduled tasks, an activity log, a live view of the screen, step replay, and cost and budget controls. The agent itself is the Python backend in `agent`, which the app starts and stops for you.
 
 ## Run it
 
