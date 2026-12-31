@@ -5,10 +5,10 @@
   "license": "MIT",
   "main": "./out/main/index.js",
   "author": "Muhammad Anwar and the Steadesk contributors",
-  "homepage": "https://github.com/MuhammadAnwar16/steadesk",
+  "homepage": "https://github.com/anwarshah16/steadesk",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/MuhammadAnwar16/steadesk.git",
+    "url": "git+https://github.com/anwarshah16/steadesk.git",
     "directory": "app"
   },
   "scripts": {

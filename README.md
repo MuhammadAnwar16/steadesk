@@ -6,7 +6,7 @@
 
 **The desktop AI agent that asks first.**
 
-[![CI](https://github.com/MuhammadAnwar16/steadesk/actions/workflows/ci.yml/badge.svg)](https://github.com/MuhammadAnwar16/steadesk/actions/workflows/ci.yml)
+[![CI](https://github.com/anwarshah16/steadesk/actions/workflows/ci.yml/badge.svg)](https://github.com/anwarshah16/steadesk/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2f6f64)](LICENSE)
 ![macOS and Windows](https://img.shields.io/badge/runs%20on-macOS%20%7C%20Windows-2f6f64)
 
@@ -37,7 +37,7 @@ Describe a task. Steadesk reads the screen, runs commands, edits files and sprea
 There are no installers to download yet, so run it from source. You need [Git](https://git-scm.com), [uv](https://docs.astral.sh/uv/), Node.js 22 or newer, and an Anthropic or OpenAI API key. uv installs Python 3.13 if you don't have it. **Model calls are billed to your key.**
 
 ```bash
-git clone https://github.com/MuhammadAnwar16/steadesk.git
+git clone https://github.com/anwarshah16/steadesk.git
 cd steadesk/agent
 uv sync
 
@@ -112,6 +112,10 @@ These are guardrails, not guarantees. For example, risky clicks are recognised b
 - Local models, such as through Ollama
 
 Want to help with one? See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Author
+
+Built by [Anwar Shah](https://anwarshah.com).
 
 ## License
 
