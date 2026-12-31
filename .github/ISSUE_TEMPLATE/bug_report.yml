@@ -4,7 +4,7 @@ labels: [bug]
 body:
   - type: markdown
     attributes:
-      value: "Remove API keys, personal file names and private content from logs and screenshots. If Steadesk did something without asking, [report it privately](https://github.com/MuhammadAnwar16/steadesk/security/advisories/new) instead."
+      value: "Remove API keys, personal file names and private content from logs and screenshots. If Steadesk did something without asking, [report it privately](https://github.com/anwarshah16/steadesk/security/advisories/new) instead."
   - type: textarea
     id: what
     attributes: { label: What happened, description: "What you asked for, what you expected, and what it did." }

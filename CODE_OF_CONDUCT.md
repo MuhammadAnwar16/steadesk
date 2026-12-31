@@ -4,4 +4,4 @@ This project follows the [Contributor Covenant 2.1](https://www.contributor-cove
 
 In short: be kind, assume good intent, criticise code and not people. Harassment, insults and publishing someone's private information are not accepted.
 
-If something goes wrong, contact the maintainer, [@MuhammadAnwar16](https://github.com/MuhammadAnwar16), privately, or use GitHub's [report abuse](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam) form. Reports are kept confidential. The maintainer may remove comments, close threads or block people who break these rules.
+If something goes wrong, contact the maintainer, [@anwarshah16](https://github.com/anwarshah16), privately, or use GitHub's [report abuse](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam) form. Reports are kept confidential. The maintainer may remove comments, close threads or block people who break these rules.

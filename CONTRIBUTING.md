@@ -2,7 +2,7 @@
 
 Thanks for helping. Bug reports, Windows testing, docs and code are all useful, and you don't need an API key for most of them.
 
-- **Found a bug?** [Open an issue](https://github.com/MuhammadAnwar16/steadesk/issues/new/choose) with the steps to reproduce it.
+- **Found a bug?** [Open an issue](https://github.com/anwarshah16/steadesk/issues/new/choose) with the steps to reproduce it.
 - **Found a security problem?** [Report it privately](SECURITY.md#reporting-a-vulnerability), not in an issue.
 - **Planning something big?** Open an issue first, so we can agree on it before you spend time.
 

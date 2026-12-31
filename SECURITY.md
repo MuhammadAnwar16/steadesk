@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-**Please don't open a public issue.** Report it privately through [GitHub's private vulnerability reporting](https://github.com/MuhammadAnwar16/steadesk/security/advisories/new). Include the version or commit, your operating system, the steps to reproduce it and what an attacker could do with it. Leave out real keys and personal files.
+**Please don't open a public issue.** Report it privately through [GitHub's private vulnerability reporting](https://github.com/anwarshah16/steadesk/security/advisories/new). Include the version or commit, your operating system, the steps to reproduce it and what an attacker could do with it. Leave out real keys and personal files.
 
 This is a small project, so replies are best effort. You will be credited in the advisory unless you prefer not to be. Fixes go to `main`; there are no older supported versions yet.
 
